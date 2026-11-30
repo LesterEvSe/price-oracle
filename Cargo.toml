@@ -16,7 +16,7 @@ edition = "2024"
 
 [workspace.dependencies]
 axum = "0.8.9"
-simplex = { package = "smplx-std", version = "0.1.1" }
+simplex = { package = "smplx-std", version = "0.3.0" }
 bip322 = "0.0.11"
 bitcoin = "0.32.5"
 bitcoincore-rpc = "0.19.0"
@@ -54,3 +54,15 @@ webpki-roots = "1.0.9"
 
 storm = { path = "storm" }
 contracts = { path = "contracts" }
+
+# Experiment only (temp/opt): the local smplx with the optimizer switch, and the optimizer branch
+# of SimplicityHL. `SIMPLEX_OPT` and `SIMPLEX_COST_LOG` are read by smplx, see its
+# crates/sdk/src/program/experiment.rs.
+[patch.crates-io]
+simplicityhl = { path = "../SimplicityHL" }
+smplx-std = { path = "../smplx/crates/simplex" }
+smplx-sdk = { path = "../smplx/crates/sdk" }
+smplx-build = { path = "../smplx/crates/build" }
+smplx-macros = { path = "../smplx/crates/macros" }
+smplx-test = { path = "../smplx/crates/test" }
+smplx-regtest = { path = "../smplx/crates/regtest" }
